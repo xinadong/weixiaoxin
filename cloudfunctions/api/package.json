@@ -2,8 +2,9 @@
   "name": "weixiaoxin-api-function",
   "version": "0.1.0",
   "private": true,
-  "main": "index.cjs",
+  "main": "index.js",
   "dependencies": {
-    "@cloudbase/js-sdk": "^3.7.0"
+    "@cloudbase/js-sdk": "^3.7.0",
+    "ws": "^8.18.3"
   }
 }

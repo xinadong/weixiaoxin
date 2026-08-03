@@ -6,7 +6,9 @@ coverage/
 .env
 .env.*
 !.env.example
-cloudfunctions/api/index.cjs
-cloudfunctions/api/index.cjs.map
+cloudfunctions/api/index.js
+cloudfunctions/api/index.js.map
+deploy/
 *.log
 *.local
+.idea/
