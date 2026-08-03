@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import cloudbase from '@cloudbase/node-sdk'
+import cloudbase from '@cloudbase/js-sdk'
 import { ZodError } from 'zod'
 import type { FunctionEvent } from '../../../shared/contracts'
 import { DeepSeekGateway } from '../../core/ai'
@@ -7,19 +7,20 @@ import { CloudBaseRepository } from '../../core/cloudbase-repository'
 import { AppError } from '../../core/errors'
 import { PlatformService } from '../../core/service'
 
-const app = cloudbase.init({ env: cloudbase.SYMBOL_DEFAULT_ENV })
+const app = cloudbase.init({ env: cloudbase.SYMBOL_DEFAULT_ENV as unknown as string })
 const repo = new CloudBaseRepository(app.database())
 const service = new PlatformService(repo, new DeepSeekGateway())
 
-export async function main(event: FunctionEvent) {
+export async function main(event: FunctionEvent, context: Parameters<typeof app.parseContext>[0]) {
   const requestId = randomUUID()
   const startedAt = Date.now()
   try {
-    const runtimeUser = app.auth().getUserInfo()
+    app.parseContext(context)
+    const runtimeUser = app.auth.getAuthContext(context)
     let email: string | undefined
     if (runtimeUser.uid) {
       try {
-        const detail = await app.auth().getEndUserInfo(runtimeUser.uid)
+        const detail = await app.auth.getEndUserInfo(runtimeUser.uid)
         email = detail.userInfo?.email
       } catch {
         // 获取展示邮箱失败不应阻断已验证会话。

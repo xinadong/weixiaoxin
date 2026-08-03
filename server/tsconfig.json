@@ -3,6 +3,7 @@
   "compilerOptions": {
     "module": "ESNext",
     "moduleResolution": "Bundler",
+    "customConditions": ["node"],
     "noEmit": true,
     "lib": ["ES2022"],
     "types": ["node"]

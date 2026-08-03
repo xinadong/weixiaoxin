@@ -12,7 +12,7 @@
 4. 创建架构文档列出的8个集合和索引。各集合客户端数据库规则统一使用`cloudbase/database-deny-client.rules.json`，所有数据库访问经过云函数。
 5. 云存储应用`cloudbase/storage.rules.json`：`public/`可公开读取，`private/`只允许创建者读取和写入；管理员通过服务端SDK访问。
 6. 云函数环境变量配置`APP_ENV`、`DEEPSEEK_API_KEY`、`DEEPSEEK_BASE_URL`和`DEEPSEEK_MODEL`。不得使用`VITE_`前缀。
-7. 执行`npm.cmd run build`，部署`cloudfunctions/api`和`dist`。发布后重新读取函数环境变量名、存储规则和数据库规则，不能只看部署命令退出码。
+7. 执行`npm.cmd run build`，部署`cloudfunctions/api`和`dist`。云函数使用支持Node运行时的`@cloudbase/js-sdk` v3，不引入已停止维护的旧Node SDK。发布后重新读取函数环境变量名、存储规则和数据库规则，不能只看部署命令退出码。
 
 ## 发布检查
 
