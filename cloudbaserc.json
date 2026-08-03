@@ -1,0 +1,29 @@
+{
+  "envId": "${CLOUDBASE_ENV_ID}",
+  "framework": {
+    "name": "weixiaoxin-platform",
+    "plugins": {
+      "client": {
+        "use": "@cloudbase/framework-plugin-website",
+        "inputs": {
+          "outputPath": "dist",
+          "cloudPath": "/"
+        }
+      },
+      "api": {
+        "use": "@cloudbase/framework-plugin-function",
+        "inputs": {
+          "functionRootPath": "cloudfunctions",
+          "functions": [
+            {
+              "name": "api",
+              "timeout": 15,
+              "runtime": "Nodejs18.15",
+              "installDependency": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

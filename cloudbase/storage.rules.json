@@ -1,0 +1,4 @@
+{
+  "read": "/^public\\//.test(resource.path) || (auth != null && /^private\\//.test(resource.path) && (resource.openid == auth.uid || resource.openid == auth.openid))",
+  "write": "auth != null && auth.loginType != 'ANONYMOUS' && (resource.openid == auth.uid || resource.openid == auth.openid)"
+}

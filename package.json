@@ -1,0 +1,33 @@
+{
+  "name": "weixiaoxin-platform",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run typecheck && vite build && npm run build:functions",
+    "build:functions": "esbuild server/functions/api/index.ts --bundle --platform=node --target=node18 --format=cjs --outfile=cloudfunctions/api/index.cjs --external:@cloudbase/node-sdk",
+    "typecheck": "vue-tsc --noEmit && tsc -p server/tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "seed:check": "tsx scripts/validate-seed.ts"
+  },
+  "dependencies": {
+    "@cloudbase/js-sdk": "^3.3.10",
+    "@cloudbase/node-sdk": "^3.18.0",
+    "pinia": "^3.0.3",
+    "vue": "^3.5.18",
+    "vue-router": "^4.5.1",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^24.1.0",
+    "@vitejs/plugin-vue": "^6.0.1",
+    "esbuild": "^0.25.8",
+    "tsx": "^4.20.3",
+    "typescript": "^5.8.3",
+    "vite": "^7.0.6",
+    "vitest": "^3.2.4",
+    "vue-tsc": "^3.0.4"
+  }
+}

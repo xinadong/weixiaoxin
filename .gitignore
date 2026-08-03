@@ -1,0 +1,12 @@
+node_modules/
+.npm-cache/
+dist/
+coverage/
+.cloudbase/
+.env
+.env.*
+!.env.example
+cloudfunctions/api/index.cjs
+cloudfunctions/api/index.cjs.map
+*.log
+*.local
