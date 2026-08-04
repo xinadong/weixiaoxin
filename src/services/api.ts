@@ -12,8 +12,15 @@ async function invoke<T>(method: string, path: string, body?: unknown, query?: R
   if (useMock) return mockInvoke<T>(method, path, body)
   const cloudbaseApp = await getCloudbaseApp()
   if (!cloudbaseApp) throw new Error('CloudBase未配置')
-  const result = await cloudbaseApp.callFunction({ name: 'api', data: { method, path, body, query } })
-  const response = result.result as ApiResponse<T>
+  const result = await cloudbaseApp.callFunction({
+    name: 'api',
+    data: { method, path, body, query },
+    parse: true,
+  })
+  const rawResponse = result.result ?? result
+  const response = (typeof rawResponse === 'string'
+    ? JSON.parse(rawResponse)
+    : rawResponse) as ApiResponse<T>
   if (!response || !['OK', 'CREATED'].includes(response.code)) {
     throw new Error(response?.message ?? '接口响应格式错误')
   }
