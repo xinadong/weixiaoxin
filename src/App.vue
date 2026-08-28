@@ -8,7 +8,7 @@ import avatarUrl from '../assets/branding/weixiaoxin-avatar-mature-144.png'
     <header class="site-header">
       <RouterLink class="brand" to="/">
         <img :src="avatarUrl" alt="苇小芯形象" />
-        <span>苇小芯</span>
+        <span>苇小芯 <small>WEIXIAOXIN</small></span>
       </RouterLink>
       <nav aria-label="主导航">
         <RouterLink to="/">首页</RouterLink>
@@ -19,6 +19,6 @@ import avatarUrl from '../assets/branding/weixiaoxin-avatar-mature-144.png'
       </nav>
     </header>
     <main><RouterView /></main>
-    <footer>盘锦苇艺数字传播与青年共创平台 · 首版工程骨架</footer>
+    <footer>苇小芯 · 盘锦苇艺数字传播与青年共创平台</footer>
   </div>
 </template>
