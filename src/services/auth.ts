@@ -36,8 +36,8 @@ export async function restoreSession() {
 export async function signOut() {
   const cloudbaseApp = await getCloudbaseApp()
   if (!cloudbaseApp) return
-  const { error } = await cloudbaseApp.auth.signOut()
-  if (error) throw new Error(error.message)
+  // Web SDK的signOut失败时会直接reject，成功时返回void或无error字段的结果。
+  await cloudbaseApp.auth.signOut()
   currentSession.value = undefined
 }
 

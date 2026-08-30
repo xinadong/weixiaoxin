@@ -1,6 +1,13 @@
 <script setup lang="ts">
+import { onMounted } from 'vue'
 import { RouterLink, RouterView } from 'vue-router'
 import avatarUrl from '../assets/branding/weixiaoxin-avatar-mature-144.png'
+import { useSessionStore } from '@/stores/session'
+
+const session = useSessionStore()
+
+// 应用启动时恢复登录态，保证任意页面直达时角色状态可用。
+onMounted(() => { void session.refresh() })
 </script>
 
 <template>
@@ -19,6 +26,6 @@ import avatarUrl from '../assets/branding/weixiaoxin-avatar-mature-144.png'
       </nav>
     </header>
     <main><RouterView /></main>
-    <footer>盘锦苇艺数字传播与青年共创平台 · 首版工程骨架</footer>
+    <footer>盘锦苇艺数字传播与青年共创平台 · <RouterLink to="/about">关于与鸣谢</RouterLink></footer>
   </div>
 </template>
