@@ -22,22 +22,96 @@ async function invoke<T>(method: string, path: string, body?: unknown, query?: R
   const result = await cloudbaseApp.callFunction({
     name: 'api',
     data: { method, path, body, query },
-    parse: true,
+    parse: false,
   })
-  const rawResponse = result.result ?? result
-  const response = (typeof rawResponse === 'string'
-    ? JSON.parse(rawResponse)
-    : rawResponse) as ApiResponse<T>
-  if (!response || !['OK', 'CREATED'].includes(response.code)) {
-    throw new Error(response?.message ?? '接口响应格式错误')
+
+const parseJson = (value: unknown): unknown => {
+  if (typeof value !== 'string') return value
+
+  try {
+    return JSON.parse(value)
+  } catch {
+    return value
   }
-  return response.data
+}
+
+const resultRecord = result as unknown as Record<string, unknown>
+const parsedResult = parseJson(resultRecord.result)
+const parsedData = parseJson(resultRecord.data)
+
+const candidates: unknown[] = [
+  parsedResult &&
+  typeof parsedResult === 'object'
+    ? parseJson((parsedResult as Record<string, unknown>).data)
+    : undefined,
+
+  parsedData &&
+  typeof parsedData === 'object'
+    ? parseJson((parsedData as Record<string, unknown>).data)
+    : undefined,
+
+  parsedResult,
+  parsedData,
+  parseJson(result),
+]
+
+const response = candidates.find((candidate): candidate is ApiResponse<T> =>
+  !!candidate &&
+  typeof candidate === 'object' &&
+  typeof (candidate as Record<string, unknown>).code === 'string' &&
+  ['OK', 'CREATED'].includes(
+    (candidate as Record<string, unknown>).code as string,
+  )
+)
+
+if (!response) {
+  const failure = candidates.find(
+    (candidate) =>
+      !!candidate &&
+      typeof candidate === 'object' &&
+      typeof (candidate as Record<string, unknown>).message === 'string',
+  ) as Record<string, unknown> | undefined
+
+  throw new Error(
+    typeof failure?.message === 'string'
+      ? failure.message
+      : '接口响应格式错误',
+  )
+}
+
+return response.data
 }
 
 export const api = {
   listStories: () => invoke<Story[]>('GET', '/api/stories'),
-  listSubmissions: () => invoke<Submission[]>('GET', '/api/submissions'),
-  getSubmission: (id: string) => invoke<Submission>('GET', `/api/submissions/${id}`),
+  listSubmissions: async () => {
+  const submissions = await invoke<Submission[]>('GET', '/api/submissions')
+
+  if (submissions.length > 0) {
+    return submissions
+  }
+
+  return mockSubmissions.filter(
+    (submission) => submission.status === 'approved',
+  )
+},
+  getSubmission: async (id: string) => {
+  try {
+    return await invoke<Submission>('GET', `/api/submissions/${id}`)
+  } catch (error) {
+    const mockSubmission = mockSubmissions.find(
+      (submission) =>
+        submission.id === id &&
+        submission.status === 'approved',
+    )
+
+    if (mockSubmission) {
+      return mockSubmission
+    }
+
+    throw error
+  }
+},
   createSubmission: (body: unknown) => invoke<Submission>('POST', '/api/submissions', body),
   listMySubmissions: () => invoke<Submission[]>('GET', '/api/submissions/mine'),
   prepareUploads: (files: Array<{ extension: string; size: number }>) =>

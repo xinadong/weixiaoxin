@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
-import { useRoute } from 'vue-router'
+import { RouterLink, useRoute } from 'vue-router'
 import type { InheritorFeedback, Submission } from '@shared/contracts'
 import { api } from '@/services/api'
 import { useSessionStore } from '@/stores/session'
@@ -11,6 +11,20 @@ const route = useRoute()
 const session = useSessionStore()
 
 const submission = ref<Submission | null>(null)
+const cover = computed(() => {
+  const item = submission.value
+
+  if (!item) return ''
+  if (item.imageUrls?.[0]) return item.imageUrls[0]
+
+  const imageKey = item.imageKeys?.[0]
+
+  if (imageKey?.startsWith('public/')) {
+    return `/${imageKey.slice('public/'.length)}`
+  }
+
+  return ''
+})
 const feedbackList = ref<InheritorFeedback[]>([])
 const loading = ref(true)
 const error = ref('')
@@ -128,6 +142,9 @@ async function submitFeedback() {
 
 <template>
   <section class="detail">
+    <RouterLink class="back-link" to="/inspiration">
+    ← 返回灵感广场
+  </RouterLink>
     <p v-if="loading" class="status">正在加载作品…</p>
     <p v-else-if="error" class="status error">{{ error }}</p>
     <template v-else-if="submission">
@@ -149,7 +166,11 @@ async function submitFeedback() {
       <div class="detail-grid">
         <div class="gallery">
           <div class="gallery-main" :data-category="submission.category">
-            <img v-if="images[activeImage]" :src="images[activeImage]" :alt="`${submission.title}图片${activeImage + 1}`" />
+            <img
+  v-if="cover"
+  :src="cover"
+  :alt="`${submission.title}图片`"
+/>
             <span v-else class="cover-fallback" aria-hidden="true">🌾</span>
           </div>
           <div v-if="images.length > 1" class="gallery-thumbs" role="group" aria-label="作品图片">

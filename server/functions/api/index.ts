@@ -40,14 +40,19 @@ export async function main(event: FunctionEvent, context: Parameters<typeof clou
       response.data = await attachTemporaryImageUrls(response.data)
     }
     console.info(JSON.stringify({ type: 'request_metric', requestId, path: trustedEvent.path, code: response.code, durationMs: Date.now() - startedAt }))
-    return response
+    return JSON.stringify(response)
   } catch (error) {
     const known = error instanceof AppError
     const validation = error instanceof ZodError
     const code = known ? error.code : validation ? 'VALIDATION_ERROR' : 'INTERNAL_ERROR'
     const message = known ? error.message : validation ? '请求字段不符合接口契约' : '服务暂时不可用'
     console.error(JSON.stringify({ type: 'request_error', requestId, code, durationMs: Date.now() - startedAt, detail: error instanceof Error ? error.message : String(error) }))
-    return { code, message, data: validation ? { issues: error.issues } : null, requestId }
+    return JSON.stringify({
+      code,
+      message,
+      data: validation ? { issues: error.issues } : null,
+      requestId,
+    })
   }
 }
 
