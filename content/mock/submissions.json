@@ -1,5 +1,261 @@
 [
-  {"id":"submission-demo-01","ownerId":"demo-youth-01","title":"芦苇灯影","category":"daily_item","description":"尝试把芦苇肌理与桌面灯具结合的页面联调样例。","imageKeys":["public/demo/submission-01.webp"],"colors":["原色","暖黄"],"styles":["自然质朴"],"scenes":["家居生活"],"authorizationConfirmed":true,"status":"approved","transformationStatus":"followed","createdAt":"2026-08-03T00:00:00.000Z","updatedAt":"2026-08-03T00:00:00.000Z"},
-  {"id":"submission-demo-02","ownerId":"demo-youth-02","title":"湿地纹样书签","category":"pattern","description":"从湿地视觉印象出发设计的纹样书签页面联调样例。","imageKeys":["public/demo/submission-02.webp"],"colors":["湿地蓝","生态绿"],"styles":["现代简约"],"scenes":["学习阅读","文创礼品"],"authorizationConfirmed":true,"status":"approved","transformationStatus":"none","createdAt":"2026-08-03T00:00:00.000Z","updatedAt":"2026-08-03T00:00:00.000Z"},
-  {"id":"submission-demo-03","ownerId":"demo-youth-03","title":"苇小芯表情创意","category":"ip","description":"用于测试IP形象类别、标签和结构化反馈的模拟投稿。","imageKeys":["public/demo/submission-03.webp"],"colors":["芦苇金","生态绿"],"styles":["青年潮流"],"scenes":["社交传播"],"authorizationConfirmed":true,"status":"approved","transformationStatus":"revise_requested","createdAt":"2026-08-03T00:00:00.000Z","updatedAt":"2026-08-03T00:00:00.000Z"}
+  {
+    "id": "submission-demo-01",
+    "ownerId": "demo-youth-01",
+    "title": "芦苇灯影",
+    "category": "daily_item",
+    "description": "尝试把芦苇肌理与桌面灯具结合的页面联调样例。",
+    "imageKeys": [
+      "public/demo/submission-01.webp"
+    ],
+    "colors": [
+      "原色",
+      "暖棕"
+    ],
+    "styles": [
+      "自然质朴"
+    ],
+    "scenes": [
+      "家居生活"
+    ],
+    "authorizationConfirmed": true,
+    "status": "approved",
+    "transformationStatus": "followed",
+    "createdAt": "2026-08-03T00:00:00Z",
+    "updatedAt": "2026-08-03T00:00:00Z"
+  },
+  {
+    "id": "submission-demo-02",
+    "ownerId": "demo-youth-02",
+    "title": "湿地纹样书签",
+    "category": "pattern",
+    "description": "从湿地视觉印象出发设计的纹样书签页面联调样例。",
+    "imageKeys": [
+      "public/demo/submission-02.webp"
+    ],
+    "colors": [
+      "湿地蓝",
+      "生态绿"
+    ],
+    "styles": [
+      "现代简约"
+    ],
+    "scenes": [
+      "学习阅读",
+      "文创礼品"
+    ],
+    "authorizationConfirmed": true,
+    "status": "approved",
+    "transformationStatus": "none",
+    "createdAt": "2026-08-04T00:00:00Z",
+    "updatedAt": "2026-08-04T00:00:00Z"
+  },
+  {
+    "id": "submission-demo-03",
+    "ownerId": "demo-youth-03",
+    "title": "苇小芯表情创意",
+    "category": "ip",
+    "description": "用于测试IP形象类别、标签和结构化反馈的模拟投稿。",
+    "imageKeys": [
+      "public/demo/submission-03.webp"
+    ],
+    "colors": [
+      "芦苇金",
+      "生态绿"
+    ],
+    "styles": [
+      "青年潮流"
+    ],
+    "scenes": [
+      "社交传播"
+    ],
+    "authorizationConfirmed": true,
+    "status": "approved",
+    "transformationStatus": "revise_requested",
+    "createdAt": "2026-08-05T00:00:00Z",
+    "updatedAt": "2026-08-05T00:00:00Z"
+  },
+  {
+    "id": "submission-demo-04",
+    "ownerId": "demo-youth-04",
+    "title": "苇编提篮收纳架",
+    "category": "shape",
+    "description": "把传统苇编提篮的编织结构放大成桌面收纳架，保留十字编与平编的肌理对比，适合放置书籍和绿植。",
+    "imageKeys": [
+      "public/demo/submission-04.webp"
+    ],
+    "colors": [
+      "原色",
+      "米白"
+    ],
+    "styles": [
+      "自然质朴",
+      "现代简约"
+    ],
+    "scenes": [
+      "家居生活",
+      "展览陈设"
+    ],
+    "authorizationConfirmed": true,
+    "status": "approved",
+    "transformationStatus": "prototyping",
+    "createdAt": "2026-08-08T00:00:00Z",
+    "updatedAt": "2026-08-08T00:00:00Z"
+  },
+  {
+    "id": "submission-demo-05",
+    "ownerId": "demo-youth-05",
+    "title": "芦苇荡手机壳",
+    "category": "gift",
+    "description": "以芦苇荡随风起伏的线条为主视觉的手机壳设计，采用烫金工艺呈现芦苇金的光泽。",
+    "imageKeys": [
+      "public/demo/submission-05.webp"
+    ],
+    "colors": [
+      "芦苇金",
+      "炭灰"
+    ],
+    "styles": [
+      "青年潮流"
+    ],
+    "scenes": [
+      "随身携带",
+      "节庆礼品"
+    ],
+    "authorizationConfirmed": true,
+    "status": "approved",
+    "transformationStatus": "transformed",
+    "createdAt": "2026-08-10T00:00:00Z",
+    "updatedAt": "2026-08-10T00:00:00Z"
+  },
+  {
+    "id": "submission-demo-06",
+    "ownerId": "demo-youth-06",
+    "title": "苇编纹理茶垫",
+    "category": "daily_item",
+    "description": "用六边形编法做出蜂窝结构的茶垫，湿润后可自然塑形，废弃后可降解。",
+    "imageKeys": [
+      "public/demo/submission-06.webp"
+    ],
+    "colors": [
+      "原色",
+      "暖棕"
+    ],
+    "styles": [
+      "手作温度",
+      "极简治愈"
+    ],
+    "scenes": [
+      "家居生活"
+    ],
+    "authorizationConfirmed": true,
+    "status": "approved",
+    "transformationStatus": "none",
+    "createdAt": "2026-08-12T00:00:00Z",
+    "updatedAt": "2026-08-12T00:00:00Z"
+  },
+  {
+    "id": "submission-demo-07",
+    "ownerId": "demo-youth-07",
+    "title": "鹤栖苇荡壁挂",
+    "category": "shape",
+    "description": "以丹顶鹤栖息苇荡为题材的浮雕壁挂，用染色苇秆拼贴出剪影层次。",
+    "imageKeys": [
+      "public/demo/submission-07.webp"
+    ],
+    "colors": [
+      "湿地蓝",
+      "米白",
+      "炭灰"
+    ],
+    "styles": [
+      "艺术装置",
+      "国风传统"
+    ],
+    "scenes": [
+      "展览陈设",
+      "家居生活"
+    ],
+    "authorizationConfirmed": true,
+    "status": "approved",
+    "transformationStatus": "none",
+    "createdAt": "2026-08-20T00:00:00Z",
+    "updatedAt": "2026-08-20T00:00:00Z"
+  },
+  {
+    "id": "submission-demo-08",
+    "ownerId": "demo-youth-08",
+    "title": "苇小芯秋日限定表情包",
+    "category": "ip",
+    "description": "苇小芯的十六枚秋季表情包：收获、打盹、编织中、思考芦苇的一生等场景。",
+    "imageKeys": [
+      "public/demo/submission-08.webp"
+    ],
+    "colors": [
+      "芦苇金",
+      "暖棕"
+    ],
+    "styles": [
+      "青年潮流",
+      "极简治愈"
+    ],
+    "scenes": [
+      "社交传播"
+    ],
+    "authorizationConfirmed": true,
+    "status": "approved",
+    "transformationStatus": "none",
+    "createdAt": "2026-08-24T00:00:00Z",
+    "updatedAt": "2026-08-24T00:00:00Z"
+  },
+  {
+    "id": "submission-demo-09",
+    "ownerId": "demo-youth-09",
+    "title": "苇色素雅首饰系列",
+    "category": "pattern",
+    "description": "把苇编的经纬结构简化成几何纹样，应用在耳环与胸针上。",
+    "imageKeys": [
+      "public/demo/submission-09.webp"
+    ],
+    "colors": [
+      "米白",
+      "原色"
+    ],
+    "styles": [
+      "现代简约"
+    ],
+    "scenes": [
+      "随身携带"
+    ],
+    "authorizationConfirmed": true,
+    "status": "approved",
+    "transformationStatus": "none",
+    "createdAt": "2026-08-15T00:00:00Z",
+    "updatedAt": "2026-08-16T00:00:00Z"
+  },
+  {
+    "id": "submission-demo-10",
+    "ownerId": "demo-youth-10",
+    "title": "苇编宠物小窝",
+    "category": "daily_item",
+    "description": "为猫狗设计的苇编小窝，冬暖夏凉，天然材料对宠物友好。",
+    "imageKeys": [
+      "public/demo/submission-10.webp"
+    ],
+    "colors": [
+      "原色",
+      "米白"
+    ],
+    "styles": [
+      "自然质朴"
+    ],
+    "scenes": [
+      "家居生活"
+    ],
+    "authorizationConfirmed": true,
+    "status": "approved",
+    "transformationStatus": "none",
+    "createdAt": "2026-08-01T00:00:00Z",
+    "updatedAt": "2026-08-18T00:00:00Z"
+  }
 ]

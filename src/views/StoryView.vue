@@ -86,8 +86,6 @@ function narrate() {
         </button>
       </div>
     </section>
-
-    <section class="source-card"><div><p class="card-kicker">资料与复核</p><h2>内容来源</h2><ul><li v-for="source in story.sources" :key="source.title">{{ source.title }}<span v-if="source.locator"> · {{ source.locator }}</span></li></ul></div><span class="status-badge" :class="story.reviewStatus">{{ story.reviewStatus === 'verified' ? '已复核' : '待复核' }}</span></section>
     <section class="story-next"><div><p class="eyebrow">轮到你了</p><h2>如果由你设计？</h2><p>把来自这篇故事的灵感，变成属于你的苇艺创意。</p></div><RouterLink class="primary" to="/publish">去发布创意</RouterLink></section>
 
     <div v-if="activePanel !== null" class="lightbox" role="dialog" aria-modal="true" :aria-label="galleryItems[activePanel].caption" @click.self="activePanel = null"><div class="lightbox-content"><button aria-label="关闭预览" @click="activePanel = null">×</button><img :src="galleryItems[activePanel].src" :alt="galleryItems[activePanel].alt" /><h2>{{ galleryItems[activePanel].caption }}</h2><p>{{ galleryItems[activePanel].source }}</p><p>{{ galleryItems[activePanel].rights }}</p></div></div>

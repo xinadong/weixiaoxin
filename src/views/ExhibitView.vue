@@ -51,7 +51,7 @@ onMounted(async () => {
   </section>
 
   <section class="exhibit-cta">
-    <GuideCharacter state="thinking" compact />
+
     <div>
       <p class="eyebrow">把灵感交给下一代</p>
       <h2>如果由你设计，它会是什么样？</h2>
