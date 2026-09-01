@@ -39,3 +39,46 @@ body { background: #1d4843; }.app-shell { background: radial-gradient(circle at 
 
 /* 展馆封面采用署名的公共意象摄影；调研实拍仅出现于详情页画廊。 */
 .story-header-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }.story-header-overlay { position: absolute; inset: 0; z-index: 1; background: linear-gradient(95deg, rgba(13,47,37,.92) 0%, rgba(20,58,45,.76) 49%, rgba(8,29,23,.36) 100%); }.story-header > div:first-of-type, .story-header > .guide-character { position: relative; z-index: 2; }.story-header .guide-character { filter: drop-shadow(0 17px 24px rgba(0,0,0,.2)); }.cover-credit { width: min(920px, 92%); margin: 14px auto 0; color: #6a786e; font-size: .76rem; line-height: 1.55; }.cover-credit a { color: #496e5d; text-underline-offset: 2px; } @media (max-width: 650px) { .cover-credit { width: 100%; font-size: .72rem; }.story-header-overlay { background: linear-gradient(100deg, rgba(13,47,37,.93), rgba(20,58,45,.66)); } }
+
+/* 首页数字人：放大并居中站在讲解按钮上方 */
+.home-hero .guide-editorial {
+  width: min(100%, 420px);
+  justify-self: center;
+}
+
+.home-hero .guide-editorial .guide-figure-frame {
+  right: 50%;
+  bottom: 67px;
+  width: 390px;
+  height: 450px;
+  transform: translateX(50%);
+}
+
+.home-hero .guide-editorial .guide-character {
+  width: 390px;
+  transform: translateY(28px);
+}
+
+.home-hero .guide-editorial .guide-status {
+  right: 50%;
+  bottom: 18px;
+  transform: translateX(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 650px) {
+  .home-hero .guide-editorial {
+    width: min(100%, 330px);
+  }
+
+  .home-hero .guide-editorial .guide-figure-frame {
+    bottom: 68px;
+    width: 330px;
+    height: 400px;
+  }
+
+  .home-hero .guide-editorial .guide-character {
+    width: 340px;
+    transform: translateY(34px);
+  }
+}
