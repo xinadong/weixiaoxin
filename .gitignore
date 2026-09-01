@@ -1,5 +1,6 @@
 node_modules/
 .npm-cache/
+.npm-cache-cloudfunction/
 dist/
 coverage/
 .cloudbase/
@@ -11,4 +12,7 @@ cloudfunctions/api/index.js.map
 deploy/
 *.log
 *.local
+tmp/
+assets/exhibit/*.jpg
+assets/exhibit/covers/raw/
 .idea/

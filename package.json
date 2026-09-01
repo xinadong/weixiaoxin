@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "npm run typecheck && vite build && npm run build:functions",
-    "build:functions": "esbuild server/functions/api/index.ts --bundle --platform=node --target=node18 --format=cjs --outfile=cloudfunctions/api/index.js --external:@cloudbase/js-sdk",
+    "build:functions": "esbuild server/functions/api/index.ts --bundle --platform=node --target=node18 --format=cjs --outfile=cloudfunctions/api/index.js --external:@cloudbase/node-sdk",
     "typecheck": "vue-tsc --noEmit && tsc -p server/tsconfig.json --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -15,12 +15,16 @@
   "dependencies": {
     "@cloudbase/js-sdk": "^3.3.10",
     "pinia": "^3.0.3",
+    "pixi-live2d-display": "^0.4.0",
+    "pixi.js": "^6.5.10",
     "vue": "^3.5.18",
     "vue-router": "^4.5.1",
     "ws": "^8.18.3",
     "zod": "^3.25.76"
   },
   "devDependencies": {
+    "@cloudbase/cli": "^3.7.0",
+    "@cloudbase/node-sdk": "^3.18.3",
     "@types/node": "^24.1.0",
     "@vitejs/plugin-vue": "^6.0.1",
     "esbuild": "^0.25.8",
@@ -31,7 +35,7 @@
     "vue-tsc": "^3.0.4"
   },
   "allowScripts": {
-     "esbuild": true,
+    "esbuild": true,
     "core-js-pure": true
   }
 }

@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import cloudbase from '@cloudbase/js-sdk'
+import cloudbase from '@cloudbase/node-sdk'
 import { ZodError } from 'zod'
 import type { FunctionEvent } from '../../../shared/contracts'
 import { DeepSeekGateway } from '../../core/ai'
@@ -7,20 +7,21 @@ import { CloudBaseRepository } from '../../core/cloudbase-repository'
 import { AppError } from '../../core/errors'
 import { PlatformService } from '../../core/service'
 
-const app = cloudbase.init({ env: cloudbase.SYMBOL_DEFAULT_ENV as unknown as string })
+const app = cloudbase.init({ env: cloudbase.SYMBOL_CURRENT_ENV })
 const repo = new CloudBaseRepository(app.database())
 const service = new PlatformService(repo, new DeepSeekGateway())
 
-export async function main(event: FunctionEvent, context: Parameters<typeof app.parseContext>[0]) {
+export async function main(event: FunctionEvent, context: Parameters<typeof cloudbase.parseContext>[0]) {
   const requestId = randomUUID()
   const startedAt = Date.now()
   try {
-    app.parseContext(context)
-    const runtimeUser = app.auth.getAuthContext(context)
+    cloudbase.parseContext(context)
+    const auth = app.auth()
+    const runtimeUser = await auth.getAuthContext(context)
     let email: string | undefined
     if (runtimeUser.uid) {
       try {
-        const detail = await app.auth.getEndUserInfo(runtimeUser.uid)
+        const detail = await auth.getEndUserInfo(runtimeUser.uid)
         email = detail.userInfo?.email
       } catch {
         // 获取展示邮箱失败不应阻断已验证会话。
@@ -39,14 +40,19 @@ export async function main(event: FunctionEvent, context: Parameters<typeof app.
       response.data = await attachTemporaryImageUrls(response.data)
     }
     console.info(JSON.stringify({ type: 'request_metric', requestId, path: trustedEvent.path, code: response.code, durationMs: Date.now() - startedAt }))
-    return response
+    return JSON.stringify(response)
   } catch (error) {
     const known = error instanceof AppError
     const validation = error instanceof ZodError
     const code = known ? error.code : validation ? 'VALIDATION_ERROR' : 'INTERNAL_ERROR'
     const message = known ? error.message : validation ? '请求字段不符合接口契约' : '服务暂时不可用'
     console.error(JSON.stringify({ type: 'request_error', requestId, code, durationMs: Date.now() - startedAt, detail: error instanceof Error ? error.message : String(error) }))
-    return { code, message, data: validation ? { issues: error.issues } : null, requestId }
+    return JSON.stringify({
+      code,
+      message,
+      data: validation ? { issues: error.issues } : null,
+      requestId,
+    })
   }
 }
 

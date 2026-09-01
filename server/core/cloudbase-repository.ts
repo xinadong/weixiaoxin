@@ -1,4 +1,4 @@
-import type cloudbase from '@cloudbase/js-sdk'
+import type cloudbase from '@cloudbase/node-sdk'
 import type {
   InheritorFeedback,
   KnowledgeCard,
