@@ -109,7 +109,15 @@ onBeforeUnmount(() => window.clearTimeout(introTimer))
     </div>
     <div v-if="guideResult" class="answer qa-answer-card" aria-live="polite">
       <div class="qa-answer-meta">
-        <span>{{ guideResult.degraded ? '知识卡保守回答' : '已由云端模型整理' }}</span>
+        <span>
+  {{
+    guideResult.reviewStatus === 'verified'
+      ? guideResult.degraded
+        ? '知识卡保守回答'
+        : '已由云端模型整理'
+      : 'AI通识回答'
+  }}
+</span>
         <span>{{ guideResult.reviewStatus === 'verified' ? '资料已复核' : '资料待复核' }}</span>
       </div>
       <p>{{ guideResult.answer }}</p>
@@ -123,7 +131,12 @@ onBeforeUnmount(() => window.clearTimeout(introTimer))
           </li>
         </ul>
       </div>
-      <p v-else-if="guideResult.degraded" class="qa-disclosure">当前未连接到正式云端服务，因此仅展示保守的演示回答，不把它当作可引用结论。</p>
+      <p
+  v-else-if="guideResult.reviewStatus !== 'verified'"
+  class="qa-disclosure"
+>
+  当前回答未引用已复核项目资料，因此仅作通识参考，不作为可引用结论。
+</p>
     </div>
     <p v-if="requestError" class="qa-error" aria-live="polite">{{ requestError }}</p>
   </section>

@@ -86,7 +86,6 @@ export class PlatformService {
       const input = guideQuestionSchema.parse(event.body)
       this.limiter.check(`guide:${event.auth?.userId ?? event.headers?.['x-forwarded-for'] ?? 'guest'}`, 20, 60_000)
       const cards = await this.repo.searchKnowledge(tokens(input.question))
-      if (!cards.length) return this.response({ answer: '苇小芯暂时还没有找到可靠资料。', sources: [], reviewStatus: 'unverified', degraded: true }, requestId)
       return this.response(await this.ai.answer(input.question, cards), requestId)
     }
 

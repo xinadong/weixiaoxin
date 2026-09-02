@@ -3,7 +3,7 @@ import type { KnowledgeCard, SourceRef, TrendAggregate } from '../../shared/cont
 export interface GuideAnswer {
   answer: string
   sources: SourceRef[]
-  reviewStatus: 'verified'
+  reviewStatus: 'verified' | 'unverified'
   degraded: boolean
 }
 
@@ -62,19 +62,65 @@ export class DeepSeekGateway implements AiGateway {
     }
   }
 
-  async answer(question: string, cards: KnowledgeCard[]) {
-    const fallback = fallbackAnswer(cards)
+  async answer(
+  question: string,
+  cards: KnowledgeCard[],
+): Promise<GuideAnswer> {
+  if (!cards.length) {
+    const fallback: GuideAnswer = {
+      answer: '大模型暂时无法回答，请稍后重试。',
+      sources: [],
+      reviewStatus: 'unverified',
+      degraded: true,
+    }
+
     try {
-      const evidence = cards.map((card, index) => `[资料${index + 1}] ${card.facts.join('；')}`).join('\n')
       const answer = await this.chat(
-        '你是盘锦苇艺导览员苇小芯。只能根据给定资料回答；不得补充非遗级别、传承谱系、历史年份或产业数据；资料不足时明确说不知道。用120字以内简体中文回答，不输出Markdown。',
-        `问题：${question}\n已复核资料：\n${evidence}`,
+        [
+          '你是盘锦苇艺导览员“苇小芯”。',
+          '当前没有可引用的已复核项目资料，可以基于一般常识回答。',
+          '不得虚构非遗级别、传承谱系、历史年份、人物经历或产业数据。',
+          '涉及盘锦当地事实、具体工艺参数或历史结论时，必须提醒用户进一步核实。',
+          '使用120字以内简体中文回答，不输出Markdown。',
+        ].join(''),
+        `问题：${question}`,
       )
-      return { ...fallback, answer, degraded: false }
+
+      return {
+        answer: `AI通识回答（未经项目资料核验）：${answer}`,
+        sources: [],
+        reviewStatus: 'unverified',
+        degraded: true,
+      }
     } catch {
       return fallback
     }
   }
+
+  const fallback = fallbackAnswer(cards)
+
+  try {
+    const evidence = cards
+      .map(
+        (card, index) =>
+          `[资料${index + 1}] ${card.facts.join('；')}`,
+      )
+      .join('\n')
+
+    const answer = await this.chat(
+      '你是盘锦苇艺导览员苇小芯。只能根据给定资料回答；不得补充非遗级别、传承谱系、历史年份或产业数据；资料不足时明确说不知道。用120字以内简体中文回答，不输出Markdown。',
+      `问题：${question}\n已复核资料：\n${evidence}`,
+    )
+
+    return {
+      ...fallback,
+      answer,
+      degraded: false,
+    }
+  } catch {
+    return fallback
+  }
+}
 
   async polish(input: { title: string; description: string; category?: string }): Promise<PolishSuggestion> {
     const fallback: PolishSuggestion = {

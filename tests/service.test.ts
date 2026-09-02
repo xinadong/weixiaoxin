@@ -19,7 +19,23 @@ const approved: Submission = {
   colors: ['原色'], styles: ['自然质朴'], scenes: ['家居'], authorizationConfirmed: true, status: 'approved', transformationStatus: 'none', createdAt: timestamp, updatedAt: timestamp,
 }
 const ai: AiGateway = {
-  async answer(_question, cards) { return { answer: cards[0].facts[0], sources: cards[0].sources, reviewStatus: 'verified', degraded: false } },
+  async answer(_question, cards) {
+    if (!cards.length) {
+      return {
+        answer: 'AI通识回答（未经项目资料核验）',
+        sources: [],
+        reviewStatus: 'unverified',
+        degraded: true,
+      }
+    }
+
+    return {
+      answer: cards[0].facts[0],
+      sources: cards[0].sources,
+      reviewStatus: 'verified',
+      degraded: false,
+    }
+  },
   async polish(input) { return { title: input.title, description: input.description, tags: [], missingFields: [], degraded: false } },
   async summarizeTrend() { return { summary: '人工审核前的趋势草稿', degraded: false } },
 }
